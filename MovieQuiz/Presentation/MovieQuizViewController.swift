@@ -7,10 +7,14 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     private var currentQuestionIndex = 0
     private var correctAnswers = 0
     private let questionsAmount: Int = 10
+
     private let statisticService: StatisticServiceProtocol = StatisticService()
     private var questionFactory: QuestionFactoryProtocol?
     private var currentQuestion: QuizQuestion?
     private var alertPresenter = AlertPresenter()
+
+    private let perfectResultText = "Поздравляем, вы ответили на %ld из %ld!"
+    private let quizResultText = "Вы ответили на %ld из %ld, попробуйте ещё раз!"
 
     // MARK: - IBOutlets
 
@@ -19,23 +23,28 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     @IBOutlet private weak var textLabel: UILabel!
     @IBOutlet private weak var noButton: UIButton!
     @IBOutlet private weak var yesButton: UIButton!
+    @IBOutlet private weak var activityIndicator: UIActivityIndicatorView!
 
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        let factory = QuestionFactory()
-        factory.delegate = self
-        questionFactory = factory
+        imageView.layer.cornerRadius = 20
 
-        questionFactory?.requestNextQuestion()
+        questionFactory = QuestionFactory(
+            moviesLoader: MoviesLoader(),
+            delegate: self
+        )
+
+        showLoadingIndicator()
+        questionFactory?.loadData()
     }
 
     // MARK: - QuestionFactoryDelegate
 
     func didReceiveNextQuestion(question: QuizQuestion?) {
-        guard let question = question else {
+        guard let question else {
             return
         }
 
@@ -43,9 +52,20 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
             guard let self = self else { return }
 
             self.currentQuestion = question
+
             let step = self.convert(model: question)
+
             self.show(quiz: step)
         }
+    }
+
+    func didLoadDataFromServer() {
+        activityIndicator.isHidden = true
+        questionFactory?.requestNextQuestion()
+    }
+
+    func didFailToLoadData(with error: Error) {
+        showNetworkError(message: error.localizedDescription)
     }
 
     // MARK: - IBActions
@@ -97,9 +117,9 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
             statisticService.store(correct: correctAnswers, total: questionsAmount)
 
             let text = correctAnswers == questionsAmount
-            ? "Поздравляем, вы ответили на \(questionsAmount) из \(questionsAmount)!"
-            : "Вы ответили на \(correctAnswers) из \(questionsAmount), попробуйте ещё раз!"
-
+            ? String(format: perfectResultText, questionsAmount, questionsAmount)
+            : String(format: quizResultText, correctAnswers, questionsAmount)
+            
             let result = QuizResultsViewModel(
                 title: "Этот раунд окончен!",
                 text: text,
@@ -117,7 +137,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
 
     private func convert(model: QuizQuestion) -> QuizStepViewModel {
         QuizStepViewModel(
-            imageName: UIImage(named: model.imageName) ?? UIImage(),
+            imageName: UIImage(data: model.image) ?? UIImage(),
             question: model.text,
             questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)"
         )
@@ -155,6 +175,45 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
             self.currentQuestionIndex = 0
             self.correctAnswers = 0
             self.questionFactory?.requestNextQuestion()
+        }
+
+        alertPresenter.show(in: self, model: model)
+    }
+
+    // MARK: - Loading State
+
+    private func showLoadingIndicator() {
+        activityIndicator.isHidden = false
+        activityIndicator.startAnimating()
+
+        yesButton.isEnabled = false
+        noButton.isEnabled = false
+    }
+
+    private func hideLoadingIndicator() {
+        activityIndicator.stopAnimating()
+        activityIndicator.isHidden = true
+    }
+
+    // MARK: - Error State
+
+    private func showNetworkError(message: String) {
+        hideLoadingIndicator()
+
+        currentQuestion = nil
+
+        yesButton.isEnabled = false
+        noButton.isEnabled = false
+
+        let model = AlertModel(
+            title: "Ошибка",
+            message: message,
+            buttonText: "Попробовать ещё раз"
+        ) { [weak self] in
+            guard let self = self else { return }
+
+            self.showLoadingIndicator()
+            self.questionFactory?.loadData()
         }
 
         alertPresenter.show(in: self, model: model)
