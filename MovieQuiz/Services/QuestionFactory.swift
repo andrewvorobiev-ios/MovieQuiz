@@ -4,7 +4,7 @@ final class QuestionFactory: QuestionFactoryProtocol {
 
     // MARK: - Private Properties
 
-    private let moviesLoader: MoviesLoading
+    private let moviesLoader: MoviesLoaderProtocol
     private weak var delegate: QuestionFactoryDelegate?
 
     private var movies: [MostPopularMovie] = []
@@ -12,7 +12,7 @@ final class QuestionFactory: QuestionFactoryProtocol {
     // MARK: - Initialization
 
     init(
-        moviesLoader: MoviesLoading,
+        moviesLoader: MoviesLoaderProtocol,
         delegate: QuestionFactoryDelegate?
     ) {
         self.moviesLoader = moviesLoader
