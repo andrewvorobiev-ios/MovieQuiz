@@ -16,6 +16,9 @@
 		AD5EE5DE284D7887003966EF /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD5EE5DD284D7887003966EF /* UIColor+Extensions.swift */; };
 		AD77F5742857F8810062FB14 /* Date+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD77F5732857F8810062FB14 /* Date+Extensions.swift */; };
 		AD7AFA552836189F00399704 /* Array+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD7AFA542836189F00399704 /* Array+Extensions.swift */; };
+		F41BFF0B30C9DF9700FACF67 /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41BFF0A30C9DF9700FACF67 /* NetworkClient.swift */; };
+		F41BFF0D30C9E39F00FACF67 /* MostPopularMovies.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41BFF0C30C9E39F00FACF67 /* MostPopularMovies.swift */; };
+		F41BFF0F30C9E3FC00FACF67 /* MoviesLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41BFF0E30C9E3FC00FACF67 /* MoviesLoader.swift */; };
 		F43CE97A30AE0377001328FF /* QuestionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43CE97930AE0377001328FF /* QuestionFactory.swift */; };
 		F43CE97C30B0A1D4001328FF /* QuestionFactoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43CE97B30B0A1D4001328FF /* QuestionFactoryProtocol.swift */; };
 		F43CE97E30B3729F001328FF /* QuestionFactoryDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43CE97D30B3729F001328FF /* QuestionFactoryDelegate.swift */; };
@@ -43,6 +46,9 @@
 		AD5EE5DD284D7887003966EF /* UIColor+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
 		AD77F5732857F8810062FB14 /* Date+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extensions.swift"; sourceTree = "<group>"; };
 		AD7AFA542836189F00399704 /* Array+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Extensions.swift"; sourceTree = "<group>"; };
+		F41BFF0A30C9DF9700FACF67 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
+		F41BFF0C30C9E39F00FACF67 /* MostPopularMovies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MostPopularMovies.swift; sourceTree = "<group>"; };
+		F41BFF0E30C9E3FC00FACF67 /* MoviesLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesLoader.swift; sourceTree = "<group>"; };
 		F43CE97930AE0377001328FF /* QuestionFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactory.swift; sourceTree = "<group>"; };
 		F43CE97B30B0A1D4001328FF /* QuestionFactoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactoryProtocol.swift; sourceTree = "<group>"; };
 		F43CE97D30B3729F001328FF /* QuestionFactoryDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactoryDelegate.swift; sourceTree = "<group>"; };
@@ -77,6 +83,8 @@
 				F43CE97D30B3729F001328FF /* QuestionFactoryDelegate.swift */,
 				F4CED32830B4840100ABAC04 /* StatisticServiceProtocol.swift */,
 				F4CED32A30B4845700ABAC04 /* StatisticService.swift */,
+				F41BFF0A30C9DF9700FACF67 /* NetworkClient.swift */,
+				F41BFF0E30C9E3FC00FACF67 /* MoviesLoader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -150,6 +158,7 @@
 				F4CED32230B4837700ABAC04 /* QuizResultsViewModel.swift */,
 				F4CED32430B4838B00ABAC04 /* AlertModel.swift */,
 				F4CED32630B4839900ABAC04 /* GameResult.swift */,
+				F41BFF0C30C9E39F00FACF67 /* MostPopularMovies.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -191,7 +200,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1330;
-				LastUpgradeCheck = 2650;
+				LastUpgradeCheck = 2720;
 				ORGANIZATIONNAME = "";
 				TargetAttributes = {
 					AD1ABAAD2831907B00B3E448 = {
@@ -238,10 +247,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				AD5EE5DE284D7887003966EF /* UIColor+Extensions.swift in Sources */,
+				F41BFF0D30C9E39F00FACF67 /* MostPopularMovies.swift in Sources */,
 				F43CE98230B3845B001328FF /* AlertPresenter.swift in Sources */,
 				F4CED32330B4837700ABAC04 /* QuizResultsViewModel.swift in Sources */,
 				AD7AFA552836189F00399704 /* Array+Extensions.swift in Sources */,
 				F4CED32930B4840100ABAC04 /* StatisticServiceProtocol.swift in Sources */,
+				F41BFF0B30C9DF9700FACF67 /* NetworkClient.swift in Sources */,
+				F41BFF0F30C9E3FC00FACF67 /* MoviesLoader.swift in Sources */,
 				F4CED32530B4838B00ABAC04 /* AlertModel.swift in Sources */,
 				F43CE97C30B0A1D4001328FF /* QuestionFactoryProtocol.swift in Sources */,
 				F43CE97E30B3729F001328FF /* QuestionFactoryDelegate.swift in Sources */,
@@ -416,7 +428,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -445,7 +457,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
