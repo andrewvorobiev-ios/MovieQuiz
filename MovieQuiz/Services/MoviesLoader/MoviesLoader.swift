@@ -3,13 +3,19 @@ import Foundation
 struct MoviesLoader: MoviesLoaderProtocol {
 
     // MARK: - Private Properties
-    private let networkClient = NetworkClient()
+    private let networkClient: NetworkClientProtocol
 
     private var mostPopularMoviesUrl: URL {
         guard let url = URL(string: "https://tv-api.com/api/top-250-movies?apikey=juv0ohccyeycmvbwn4du") else {
             preconditionFailure("Unable to construct mostPopularMoviesUrl")
         }
         return url
+    }
+
+    // MARK: - Initialization
+
+    init(networkClient: NetworkClientProtocol = NetworkClient()) {
+        self.networkClient = networkClient
     }
 
 

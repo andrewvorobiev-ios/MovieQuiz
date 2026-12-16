@@ -4,14 +4,13 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
 
     // MARK: - Private Properties
 
-    private var currentQuestionIndex = 0
     private var correctAnswers = 0
-    private let questionsAmount: Int = 10
 
     private let statisticService: StatisticServiceProtocol = StatisticService()
     private var questionFactory: QuestionFactoryProtocol?
     private var currentQuestion: QuizQuestion?
     private var alertPresenter = AlertPresenter()
+    private let presenter = MovieQuizPresenter()
 
     private let perfectResultText = "Поздравляем, вы ответили на %ld из %ld!"
     private let quizResultText = "Вы ответили на %ld из %ld, попробуйте ещё раз!"
@@ -53,7 +52,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
 
             self.currentQuestion = question
 
-            let step = self.convert(model: question)
+            let step = self.presenter.convert(model: question)
 
             self.show(quiz: step)
         }
@@ -113,13 +112,16 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     }
 
     private func showNextQuestionOrResults() {
-        if currentQuestionIndex == questionsAmount - 1 {
-            statisticService.store(correct: correctAnswers, total: questionsAmount)
+        if presenter.isLastQuestion() {
+            statisticService.store(
+                correct: correctAnswers,
+                total: presenter.questionsAmount
+            )
 
-            let text = correctAnswers == questionsAmount
-            ? String(format: perfectResultText, questionsAmount, questionsAmount)
-            : String(format: quizResultText, correctAnswers, questionsAmount)
-            
+            let text = correctAnswers == presenter.questionsAmount
+            ? String(format: perfectResultText, presenter.questionsAmount, presenter.questionsAmount)
+            : String(format: quizResultText, correctAnswers, presenter.questionsAmount)
+
             let result = QuizResultsViewModel(
                 title: "Этот раунд окончен!",
                 text: text,
@@ -128,25 +130,17 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
 
             show(quiz: result)
         } else {
-            currentQuestionIndex += 1
+            presenter.switchToNextQuestion()
             questionFactory?.requestNextQuestion()
         }
     }
 
-    // MARK: - View Model Conversion
 
-    private func convert(model: QuizQuestion) -> QuizStepViewModel {
-        QuizStepViewModel(
-            imageName: UIImage(data: model.image) ?? UIImage(),
-            question: model.text,
-            questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)"
-        )
-    }
 
     // MARK: - UI Updates
 
     private func show(quiz step: QuizStepViewModel) {
-        imageView.image = step.imageName
+        imageView.image = UIImage(data: step.image) ?? UIImage()
         textLabel.text = step.question
         counterLabel.text = step.questionNumber
 
@@ -172,7 +166,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
         ) { [weak self] in
             guard let self = self else { return }
 
-            self.currentQuestionIndex = 0
+            self.presenter.resetQuestionIndex()
             self.correctAnswers = 0
             self.questionFactory?.requestNextQuestion()
         }
@@ -211,6 +205,9 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
             buttonText: "Попробовать ещё раз"
         ) { [weak self] in
             guard let self = self else { return }
+
+            self.presenter.resetQuestionIndex()
+            self.correctAnswers = 0
 
             self.showLoadingIndicator()
             self.questionFactory?.loadData()
