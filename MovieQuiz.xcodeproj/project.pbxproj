@@ -24,6 +24,7 @@
 		F43DB74A308A71F20076EC2E /* YS Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F43DB748308A71F20076EC2E /* YS Display-Bold.ttf */; };
 		F43DB74B308A71F20076EC2E /* YS Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F43DB749308A71F20076EC2E /* YS Display-Medium.ttf */; };
 		F4ACF3C330D2CDC000523BAF /* MovieQuizPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4ACF3C230D2CDC000523BAF /* MovieQuizPresenter.swift */; };
+		F4ACF3C530D2DF3A00523BAF /* MovieQuizViewControllerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4ACF3C430D2DF3A00523BAF /* MovieQuizViewControllerProtocol.swift */; };
 		F4CED31F30B4833F00ABAC04 /* QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4CED31E30B4833F00ABAC04 /* QuizQuestion.swift */; };
 		F4CED32130B4834B00ABAC04 /* QuizStepViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4CED32030B4834800ABAC04 /* QuizStepViewModel.swift */; };
 		F4CED32330B4837700ABAC04 /* QuizResultsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4CED32230B4837700ABAC04 /* QuizResultsViewModel.swift */; };
@@ -72,6 +73,7 @@
 		F43DB749308A71F20076EC2E /* YS Display-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Medium.ttf"; sourceTree = "<group>"; };
 		F4ACF3B930CF266C00523BAF /* MovieQuizUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovieQuizUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F4ACF3C230D2CDC000523BAF /* MovieQuizPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieQuizPresenter.swift; sourceTree = "<group>"; };
+		F4ACF3C430D2DF3A00523BAF /* MovieQuizViewControllerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieQuizViewControllerProtocol.swift; sourceTree = "<group>"; };
 		F4CED31E30B4833F00ABAC04 /* QuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizQuestion.swift; sourceTree = "<group>"; };
 		F4CED32030B4834800ABAC04 /* QuizStepViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizStepViewModel.swift; sourceTree = "<group>"; };
 		F4CED32230B4837700ABAC04 /* QuizResultsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizResultsViewModel.swift; sourceTree = "<group>"; };
@@ -134,6 +136,7 @@
 				AD1ABAB72831907B00B3E448 /* Main.storyboard */,
 				F43CE98130B3845B001328FF /* AlertPresenter.swift */,
 				F4ACF3C230D2CDC000523BAF /* MovieQuizPresenter.swift */,
+				F4ACF3C430D2DF3A00523BAF /* MovieQuizViewControllerProtocol.swift */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -365,6 +368,7 @@
 			files = (
 				AD5EE5DE284D7887003966EF /* UIColor+Extensions.swift in Sources */,
 				F41BFF0D30C9E39F00FACF67 /* MostPopularMovies.swift in Sources */,
+				F4ACF3C530D2DF3A00523BAF /* MovieQuizViewControllerProtocol.swift in Sources */,
 				F43CE98230B3845B001328FF /* AlertPresenter.swift in Sources */,
 				F4CED32330B4837700ABAC04 /* QuizResultsViewModel.swift in Sources */,
 				AD7AFA552836189F00399704 /* Array+Extensions.swift in Sources */,

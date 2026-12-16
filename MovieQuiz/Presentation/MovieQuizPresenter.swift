@@ -6,7 +6,7 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
 
     private let statisticService: StatisticServiceProtocol = StatisticService()
     private var questionFactory: QuestionFactoryProtocol?
-    private weak var viewController: MovieQuizViewController?
+    private weak var viewController: MovieQuizViewControllerProtocol?
 
     private var currentQuestion: QuizQuestion?
     private let questionsAmount: Int = 10
@@ -18,7 +18,7 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
 
     // MARK: - Initialization
 
-    init(viewController: MovieQuizViewController) {
+    init(viewController: MovieQuizViewControllerProtocol) {
         self.viewController = viewController
 
         questionFactory = QuestionFactory(
@@ -80,6 +80,13 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
         questionFactory?.loadData()
     }
 
+    func convert(model: QuizQuestion) -> QuizStepViewModel {
+        QuizStepViewModel(
+            image: model.image,
+            question: model.text,
+            questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)"
+        )
+    }
     // MARK: - Private Methods
 
     private func isLastQuestion() -> Bool {
@@ -88,14 +95,6 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
 
     private func switchToNextQuestion() {
         currentQuestionIndex += 1
-    }
-
-    private func convert(model: QuizQuestion) -> QuizStepViewModel {
-        QuizStepViewModel(
-            image: model.image,
-            question: model.text,
-            questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)"
-        )
     }
 
     private func didAnswer(isYes: Bool) {
