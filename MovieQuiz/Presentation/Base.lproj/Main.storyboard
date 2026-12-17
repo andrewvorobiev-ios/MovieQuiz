@@ -138,6 +138,7 @@
                         <outlet property="counterLabel" destination="3zN-v2-juG" id="6Lh-wq-e9L"/>
                         <outlet property="imageView" destination="el5-Wu-a93" id="b4Z-Mm-4mD"/>
                         <outlet property="noButton" destination="kPc-oc-rpT" id="mMl-iq-AmJ"/>
+                        <outlet property="quizContentStackView" destination="3W6-6z-MAY" id="kfO-mZ-nuJ"/>
                         <outlet property="textLabel" destination="sVk-x2-IT7" id="KSR-Rb-yP9"/>
                         <outlet property="yesButton" destination="Zbn-Ae-Iw6" id="7aZ-hC-7Ul"/>
                     </connections>

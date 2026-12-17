@@ -10,6 +10,7 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
 
     // MARK: - IBOutlets
 
+    @IBOutlet private weak var quizContentStackView: UIStackView!
     @IBOutlet private weak var imageView: UIImageView!
     @IBOutlet private weak var counterLabel: UILabel!
     @IBOutlet private weak var textLabel: UILabel!
@@ -23,8 +24,9 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
         super.viewDidLoad()
 
         presenter = MovieQuizPresenter(viewController: self)
-
         imageView.layer.cornerRadius = 20
+
+        presenter.start()
 
     }
 
@@ -49,8 +51,11 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
         counterLabel.text = step.questionNumber
 
         imageView.layer.borderWidth = 0
+
         yesButton.isEnabled = true
         noButton.isEnabled = true
+
+        quizContentStackView.isHidden = false
     }
 
     func show(quiz result: QuizResultsViewModel) {
@@ -82,6 +87,8 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
     // MARK: - Loading State
 
     func showLoadingIndicator() {
+        quizContentStackView.isHidden = true
+
         activityIndicator.isHidden = false
         activityIndicator.startAnimating()
 

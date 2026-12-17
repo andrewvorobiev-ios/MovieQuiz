@@ -26,14 +26,14 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
             delegate: self
         )
 
-        viewController.showLoadingIndicator()
-        questionFactory?.loadData()
+        if ProcessInfo.processInfo.arguments.contains("UITesting") {
+            questionFactory = StubQuestionFactory(delegate: self)
+        }
     }
 
     // MARK: - QuestionFactoryDelegate
 
     func didLoadDataFromServer() {
-        viewController?.hideLoadingIndicator()
         questionFactory?.requestNextQuestion()
     }
 
@@ -51,10 +51,16 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
 
         DispatchQueue.main.async { [weak self] in
             self?.viewController?.show(quiz: viewModel)
+            self?.viewController?.hideLoadingIndicator()
         }
     }
 
     // MARK: - Public Methods
+
+    func start() {
+        viewController?.showLoadingIndicator()
+        questionFactory?.loadData()
+    }
 
     func yesButtonClicked() {
         didAnswer(isYes: true)
